@@ -1,0 +1,22 @@
+baseURL = "/"
+languageCode = "zh-cn"
+title = "Xiabao's Notes"
+theme = "terminal-notes"
+summaryLength = 140
+paginate = 12
+relativeURLs = true
+canonifyURLs = true
+
+[taxonomies]
+  tag = "tags"
+  category = "categories"
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+
+[markup]
+  [markup.highlight]
+    noClasses = true
+    style = "monokai"
+    lineNos = true
+    lineNumbersInTable = false

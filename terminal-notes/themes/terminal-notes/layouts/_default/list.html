@@ -1,0 +1,14 @@
+{{ define "main" }}
+<section class="list">
+  <h1>{{ .Title }}</h1>
+  {{ if .Content }}<div class="content">{{ .Content }}</div>{{ end }}
+  <ul class="post-list">
+    {{ range $i, $p := .Pages }}
+      <li style="--i: {{ $i }};">
+        <a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a>
+        <span class="muted">{{ $p.Date.Format "2006-01-02 15:04" }}</span>
+      </li>
+    {{ end }}
+  </ul>
+</section>
+{{ end }}

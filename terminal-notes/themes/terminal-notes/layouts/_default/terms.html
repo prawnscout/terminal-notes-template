@@ -1,0 +1,13 @@
+{{ define "main" }}
+<section class="list">
+  <h1>{{ .Title }}</h1>
+  <ul class="term-list">
+    {{ range $k, $v := .Data.Terms.ByCount }}
+      <li style="--i: {{ $k }};">
+        <a href="{{ $v.Page.RelPermalink }}">{{ $v.Page.Title }}</a>
+        <span class="muted">({{ $v.Count }})</span>
+      </li>
+    {{ end }}
+  </ul>
+</section>
+{{ end }}

@@ -1,0 +1,12 @@
+{{- $index := slice -}}
+{{- range .Site.RegularPages -}}
+  {{- $index = $index | append (dict
+    "title" .Title
+    "permalink" .RelPermalink
+    "summary" .Summary
+    "content" .Plain
+    "tags" .Params.tags
+    "categories" .Params.categories
+  ) -}}
+{{- end -}}
+{{- $index | jsonify -}}

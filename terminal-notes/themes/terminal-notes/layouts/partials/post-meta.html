@@ -1,0 +1,19 @@
+<div class="meta">
+  <span>{{ .Date.Format "2006-01-02 15:04" }}</span>
+  {{ with .Params.categories }}
+    <span>•</span>
+    <span>categories:
+      {{ range $i, $c := . }}
+        {{ if $i }}, {{ end }}<a href="/categories/{{ $c | urlize }}/">{{ $c }}</a>
+      {{ end }}
+    </span>
+  {{ end }}
+  {{ with .Params.tags }}
+    <span>•</span>
+    <span>tags:
+      {{ range $i, $t := . }}
+        {{ if $i }}, {{ end }}<a href="/tags/{{ $t | urlize }}/">{{ $t }}</a>
+      {{ end }}
+    </span>
+  {{ end }}
+</div>

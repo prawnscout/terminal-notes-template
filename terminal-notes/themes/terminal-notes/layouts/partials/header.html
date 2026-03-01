@@ -1,0 +1,23 @@
+<header class="header">
+  <div class="logo">
+    <span class="prompt">$</span> {{ .Site.Title }}
+  </div>
+  <nav class="nav">
+    <a href="/">home</a>
+    <a href="/search/">search</a>
+    <a href="/posts/">posts</a>
+    <a href="/tags/">tags</a>
+    <details class="dropdown">
+      <summary class="dropdown-toggle">categories</summary>
+      <div class="dropdown-menu">
+        {{ range $k, $v := .Site.Taxonomies.categories.ByCount }}
+          <a href="{{ $v.Page.RelPermalink }}">{{ $v.Page.Title }}</a>
+        {{ end }}
+        {{ if not .Site.Taxonomies.categories }}
+          <span class="muted">no categories</span>
+        {{ end }}
+      </div>
+    </details>
+    <a href="/about/">about</a>
+  </nav>
+</header>

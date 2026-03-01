@@ -1,0 +1,5 @@
+name = "Terminal Notes"
+license = "MIT"
+licenselink = ""
+description = "Minimal terminal style theme"
+min_version = "0.90.0"

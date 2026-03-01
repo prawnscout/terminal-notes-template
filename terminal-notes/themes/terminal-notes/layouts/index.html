@@ -1,0 +1,24 @@
+{{ define "main" }}
+<section class="hero">
+  <div class="ascii-row">
+    <span class="prompt">$</span>
+    <pre class="ascii-shrimp">▗▛▀▚▖      ▗▞▀▜▖
+▐▌  ▝▙▖  ▗▟▘  ▐▌
+▐▙▄   ▜▆▆▛   ▄▟▌
+▝▙▄▟▘      ▝▙▄▟▘
+</pre>
+  </div>
+  <p class="lead terminal-cursor">Talk sharp. Ship notes.</p>
+</section>
+<section class="list">
+  <h2>Latest</h2>
+  <ul class="post-list">
+    {{ range $i, $p := first 10 (where .Site.RegularPages "Section" "posts") }}
+      <li style="--i: {{ $i }};">
+        <a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a>
+        <span class="muted">{{ $p.Date.Format "2006-01-02 15:04" }}</span>
+      </li>
+    {{ end }}
+  </ul>
+</section>
+{{ end }}

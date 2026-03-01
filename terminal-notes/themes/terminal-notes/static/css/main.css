@@ -1,0 +1,295 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;600&family=Space+Mono:wght@400;700&display=swap');
+
+:root {
+  --bg: #0b0f0e;
+  --bg-2: #0f1513;
+  --fg: #d9fbe1;
+  --muted: #7fb090;
+  --accent: #60f7a6;
+  --accent-2: #9fffcf;
+  --link: #86f2c0;
+  --link-hover: #b8ffe0;
+  --danger: #ff7676;
+  --shadow: rgba(0, 0, 0, 0.5);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: var(--fg);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(1200px 600px at 10% -10%, rgba(96, 247, 166, 0.08), transparent 60%),
+    radial-gradient(900px 500px at 90% 10%, rgba(159, 255, 207, 0.06), transparent 55%),
+    repeating-linear-gradient(180deg, rgba(255,255,255,0.03) 0, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 3px);
+  font-family: "IBM Plex Mono", "Space Mono", monospace;
+  line-height: 1.6;
+}
+
+.wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 28px 20px 60px;
+  animation: fadeIn 600ms ease-out;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px dashed rgba(127, 176, 144, 0.35);
+  padding-bottom: 16px;
+}
+
+.logo {
+  font-family: "Space Mono", "IBM Plex Mono", monospace;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.prompt {
+  color: var(--accent);
+  font-weight: 700;
+  margin-right: 6px;
+  align-self: start;
+  margin-top: 0;
+  line-height: 1;
+}
+
+.nav a {
+  color: var(--fg);
+  text-decoration: none;
+  margin-right: 12px;
+  padding-bottom: 2px;
+  border-bottom: 1px solid transparent;
+}
+
+.nav a:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.dropdown {
+  position: relative;
+  display: inline-block;
+  margin-right: 12px;
+}
+
+.dropdown-toggle {
+  color: var(--fg);
+  cursor: pointer;
+  list-style: none;
+  text-decoration: none;
+  padding-bottom: 2px;
+  border-bottom: 1px solid transparent;
+}
+
+.dropdown-toggle::marker,
+.dropdown-toggle::-webkit-details-marker {
+  display: none;
+}
+
+.dropdown[open] .dropdown-toggle,
+.dropdown-toggle:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  min-width: 180px;
+  padding: 10px 8px;
+  background: var(--bg-2);
+  border: 1px solid rgba(127, 176, 144, 0.45);
+  box-shadow: 0 10px 20px var(--shadow);
+  display: none;
+  z-index: 10;
+}
+
+.dropdown[open] .dropdown-menu {
+  display: block;
+}
+
+.dropdown-menu a,
+.dropdown-menu span {
+  display: block;
+  padding: 6px 8px;
+  color: var(--link);
+  text-decoration: none;
+}
+
+.dropdown-menu a:hover {
+  color: var(--link-hover);
+  background: rgba(96, 247, 166, 0.08);
+}
+
+
+.main {
+  padding: 24px 0;
+}
+
+.hero {
+  display: block;
+  padding: 18px 16px;
+  border: 1px solid rgba(127, 176, 144, 0.35);
+  background: linear-gradient(135deg, rgba(96, 247, 166, 0.08), rgba(15, 21, 19, 0.9));
+  box-shadow: 0 12px 30px var(--shadow);
+}
+
+.hero h1 { margin: 0; font-size: 28px; }
+.hero .lead { margin: 6px 0 0 24px; color: var(--muted); }
+
+.list h1, .list h2, .search h1 { margin-top: 0; }
+
+.post-list, .term-list {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
+}
+
+.post-list li, .term-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-left: 2px solid transparent;
+  animation: slideUp 420ms ease-out;
+  animation-delay: calc(var(--i) * 40ms);
+  animation-fill-mode: both;
+}
+
+.post-list li:hover, .term-list li:hover {
+  border-left-color: var(--accent);
+  background: rgba(96, 247, 166, 0.06);
+}
+
+.post-list a, .term-list a {
+  color: var(--link);
+  text-decoration: none;
+}
+
+.post-list a:hover, .term-list a:hover { color: var(--link-hover); }
+
+.post h1 { margin-bottom: 6px; }
+
+.meta {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.content pre {
+  padding: 14px 16px;
+  overflow: auto;
+  background: #0b0b0b;
+  border: 1px solid rgba(127, 176, 144, 0.35);
+  box-shadow: inset 0 0 0 1px rgba(96, 247, 166, 0.08);
+}
+
+.content code {
+  font-family: "IBM Plex Mono", "Space Mono", monospace;
+  font-size: 0.95em;
+}
+
+.content a,
+.meta a {
+  color: var(--link);
+}
+
+.content a:hover,
+.meta a:hover {
+  color: var(--link-hover);
+}
+
+.search input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid rgba(127, 176, 144, 0.5);
+  background: var(--bg-2);
+  color: var(--fg);
+  font-family: "IBM Plex Mono", "Space Mono", monospace;
+  margin-bottom: 10px;
+}
+
+.muted { color: var(--muted); }
+
+.footer {
+  border-top: 1px dashed rgba(127, 176, 144, 0.35);
+  padding-top: 16px;
+  font-size: 14px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 720px) {
+  .hero { display: block; }
+  .nav a { display: inline-block; margin: 6px 10px 0 0; }
+  .post-list li, .term-list li { flex-direction: column; align-items: flex-start; }
+  .dropdown { display: inline-block; }
+  .dropdown-menu { position: static; margin-top: 8px; }
+}
+
+
+.terminal-cursor::after {
+  content: "_";
+  display: inline-block;
+  margin-left: 2px;
+  color: var(--text);
+  animation: cursorBlink 1s steps(1, end) infinite;
+}
+
+@keyframes cursorBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+
+.ascii-shrimp {
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.05;
+  white-space: pre;
+}
+
+.hero .prompt { align-self: start; margin-top: 0; line-height: 1; }
+
+
+.ascii-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.ascii-row .prompt {
+  display: block;
+  margin: 0;
+  padding: 0;
+  line-height: 1.05;
+  font-size: 14px;
+}
+
+
+.content img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 14px 0 18px;
+  border: 1px solid rgba(127, 176, 144, 0.45);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  background: #0f1513;
+}
